@@ -104,6 +104,11 @@ body {
     margin-bottom: 6px;
 }
 
+.resume_entry_org .org_sep {
+    font-style: normal;
+    margin: 0 0.2em;
+}
+
 .resume_entry ul {
     padding-left: 1.2em;
     margin-top: 6px;
