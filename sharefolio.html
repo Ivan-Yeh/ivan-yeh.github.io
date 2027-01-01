@@ -18,24 +18,7 @@
         <link rel="stylesheet" href="css/responsive.css">
         <style>
             /* Shared with index.html */
-            .skill_tag_grid {
-                display: flex;
-                flex-direction: column;
-                gap: 18px;
-            }
-            .skill_tag_block h3 {
-                font-size: 0.78em;
-                font-weight: 700;
-                letter-spacing: 0.1em;
-                text-transform: uppercase;
-                color: #aaa;
-                margin-bottom: 8px;
-            }
-            .skill_tags {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 7px;
-            }
+            .skill_tags { display: flex; flex-wrap: wrap; gap: 7px; }
             .skill_tag {
                 display: inline-block;
                 font-size: 0.82em;
@@ -48,86 +31,9 @@
             }
 
             /* Page-specific */
-            .sf_about_area {
-                padding-top: 100px;
-                padding-bottom: 100px;
-            }
-            .sf_about_area .welcome_text h4 {
-                margin-bottom: 20px;
-            }
-
-            .sf_gallery_area {
-                padding-top: 80px;
-                padding-bottom: 80px;
-                background: #f9f9f9;
-            }
-
-            .sf_download_area {
-                padding-top: 80px;
-                padding-bottom: 80px;
-            }
-            .download_card {
-                background: #f9f9f9;
-                border: 1px solid #e8e8e8;
-                border-radius: 8px;
-                padding: 32px 36px;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 32px;
-                flex-wrap: wrap;
-            }
-            .download_card_info h4 {
-                font-size: 1.05em;
-                color: #222;
-                margin-bottom: 8px;
-            }
-            .download_card_info p {
-                font-size: 0.88em;
-                color: #888;
-                margin: 0;
-                line-height: 1.6;
-            }
-            .download_card_info code {
-                font-size: 0.9em;
-                background: #eee;
-                padding: 1px 5px;
-                border-radius: 3px;
-            }
-
-            .sf_stack_area {
-                padding-top: 80px;
-                padding-bottom: 80px;
-                background: #f9f9f9;
-            }
-
-            .sf_video_area {
-                padding-top: 80px;
-                padding-bottom: 80px;
-            }
-
-            .sf_gallery_area .gallery_f_inner {
-                justify-content: center;
-            }
-            .sf_gallery_area .h_gallery_item {
-                display: block;
-                width: 100%;
-            }
-            .sf_gallery_area .g_img_item img {
-                width: 100%;
-                height: 320px;
-                object-fit: cover;
-                display: block;
-                transition: transform 0.3s ease;
-            }
-            .sf_gallery_area .g_img_item:hover img {
-                transform: scale(1.03);
-            }
-            .sf_gallery_area .g_img_item .light {
-                height: 100%;
-                cursor: pointer;
-            }
-
+            .sf_section { padding: 80px 0; }
+            .sf_section.sf_grey { background: #f9f9f9; }
+            .sf_section .main_title { margin-bottom: 44px; }
             .section_label {
                 font-size: 0.75em;
                 font-weight: 700;
@@ -136,13 +42,70 @@
                 color: #2c5fd4;
                 margin-bottom: 12px;
             }
+            .sf_lead h2 { font-size: 2em; font-weight: 700; line-height: 1.25; color: #222; margin-bottom: 20px; }
+            .sf_lead p { margin-bottom: 18px; }
 
+            /* Example chat */
+            .sf_chat { background: #fff; border: 1px solid #e4e4e4; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.07); padding: 24px; margin: 0; }
+            .sf_msg { width: fit-content; max-width: 88%; font-size: 0.92em; line-height: 1.55; color: #333; background: #f4f4f4; border-radius: 12px; padding: 10px 15px; margin: 0 0 12px; }
+            .sf_msg.sf_user { margin-left: auto; color: #fff; background: #2c5fd4; }
+            .sf_tool { font-size: 0.78em; color: #666; margin: 0 0 12px 4px; }
+            .sf_tool code { color: #2c5fd4; background: #eef3fd; padding: 2px 6px; border-radius: 3px; }
+            .sf_chat figcaption, .sf_caption { font-size: 0.78em; color: #777; text-align: center; margin: 16px 0 0; }
+
+            /* Cards */
+            .sf_cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+            .sf_card { background: #fff; border: 1px solid #e8e8e8; border-radius: 8px; padding: 26px; }
+            .sf_card h3 { font-size: 1.05em; font-weight: 600; color: #222; margin-bottom: 10px; }
+            .sf_card p { font-size: 0.92em; line-height: 1.65; margin: 0; }
+
+            /* Screenshots */
+            .sf_shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .sf_shot { display: block; overflow: hidden; border: 1px solid #e4e4e4; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+            .sf_shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+            .sf_shot:hover img { transform: scale(1.02); }
+            .sf_shot_wide { grid-column: 1 / -1; }
+
+            /* Timeline */
+            .sf_timeline { list-style: none; max-width: 860px; margin: 0 auto; padding: 0; }
+            .sf_step { position: relative; padding: 0 0 52px 48px; }
+            .sf_step::before { content: ""; position: absolute; left: 8px; top: 10px; bottom: -10px; width: 2px; background: #d5dff5; }
+            .sf_step:last-child { padding-bottom: 0; }
+            .sf_step:last-child::before { display: none; }
+            .sf_step::after { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #2c5fd4; }
+            .sf_step.sf_now::after { background: #2c5fd4; box-shadow: 0 0 0 6px rgba(44,95,212,0.15); }
+            .sf_step .section_label { margin-bottom: 6px; }
+            .sf_step h3 { font-size: 1.35em; font-weight: 600; color: #222; margin-bottom: 12px; }
+            .sf_step p { margin-bottom: 16px; }
+            .sf_step_photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+            .sf_step_photos .sf_shot { height: 240px; }
+            .sf_step_photos .sf_shot img { object-position: top; }
+
+            /* Then and now */
+            .sf_compare { width: 100%; max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid #e8e8e8; }
+            .sf_compare th, .sf_compare td { padding: 14px 18px; border-bottom: 1px solid #ececec; font-size: 0.92em; line-height: 1.55; vertical-align: top; text-align: left; }
+            .sf_compare th { color: #222; font-weight: 600; }
+            .sf_compare td:last-child { color: #222; background: #f5f8fe; }
+
+            /* Download */
+            .download_card { background: #f9f9f9; border: 1px solid #e8e8e8; border-radius: 8px; padding: 32px 36px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+            .download_card_info h3 { font-size: 1.05em; color: #222; margin-bottom: 8px; }
+            .download_card_info p { font-size: 0.88em; color: #666; margin: 0 0 8px; line-height: 1.6; }
+            .download_card_info p:last-child { margin: 0; }
+            .download_card_info code { font-size: 0.9em; color: #444; background: #eee; padding: 1px 5px; border-radius: 3px; }
+            .download_card .genric-btn { white-space: nowrap; }
+
+            @media (max-width: 991px) {
+                .sf_cards { grid-template-columns: 1fr; }
+                .sf_chat { margin-top: 36px; }
+            }
             @media (max-width: 767px) {
-                .download_card {
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 20px;
-                }
+                .sf_section { padding: 56px 0; }
+                .sf_shots { grid-template-columns: 1fr; }
+                .sf_step { padding-left: 36px; }
+                .sf_step_photos .sf_shot { height: 150px; }
+                .sf_compare th, .sf_compare td { padding: 10px; font-size: 0.82em; }
+                .download_card { flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px; }
             }
         </style>
     </head>
@@ -174,119 +137,198 @@
             <div class="container">
                 <div class="page_header">
                     <h1>Sharefolio</h1>
-                    <p>An award-winning investment portfolio management tool.</p>
+                    <p>An award-winning portfolio tracker, now with an AI agent on board.</p>
                     <div class="header_actions">
-                        <a class="page_header_link" href="https://github.com/Ivan-Yeh/sharefolio-local-app/releases/tag/Sharefolio" target="_blank" rel="noopener">
+                        <a class="page_header_link" href="https://github.com/Ivan-Yeh/sharefolio-local-app/releases/latest" target="_blank" rel="noopener">
                             Download for macOS <span class="fa fa-download" style="font-size:0.8em; margin-left:4px;"></span>
+                        </a>
+                        <a class="page_header_link" style="margin-left: 20px;" href="https://github.com/Ivan-Yeh/sharefolio-local-app" target="_blank" rel="noopener">
+                            View source <span class="fa fa-github" style="margin-left:4px;"></span>
                         </a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- About -->
-        <section class="sf_about_area">
+        <!-- The current version -->
+        <section class="sf_section">
             <div class="container">
-                <div class="row welcome_inner">
-                    <div class="col-lg-6">
-                        <div class="welcome_text">
-                            <div class="section_label">Overview</div>
-                            <h4>Track Your Investments Like a Pro</h4>
-                            <p>
-                                Sharefolio is an actively maintained investment portfolio management tool, originally launched in 2022 as Sharefolio Analyser ASX. Users can upload their trade and dividend history in CSV or manually enter records via the platform. Sharefolio then analyses portfolio performance and provides insights with interactive charts.
-                            </p>
-                            <p>
-                                What began as a tool for Australian Securities Exchange (ASX) investors has since grown to support international markets. Following its web-based origins, Sharefolio is now distributed as a local desktop app for macOS, keeping it freely accessible without ongoing hosting costs.
-                            </p>
-                            <p>
-                                Sharefolio was awarded <i>Best Junior Undergraduate Project</i> by <strong>Citadel Securities</strong> at the Coding Fest 2023 at the University of Sydney.
-                            </p>
+                <div class="row align-items-center">
+                    <div class="col-lg-6 sf_lead">
+                        <div class="section_label">New in v2.1: agentic AI via MCP</div>
+                        <h2>Your portfolio now takes instructions</h2>
+                        <p>
+                            Tell Sharefolio what you bought, and an AI agent does the bookkeeping. Version 2.1 ships with its own <strong>Model Context Protocol (MCP)</strong> server, which gives Claude 18 tools for reading and editing your portfolio.
+                        </p>
+                        <p>
+                            Ask how your shares performed this year, drop in a broker's CSV with unfamiliar column names, or record a dividend reinvestment in one sentence. Claude picks the right tools, asks for anything you left out, and writes the result to the same database the app uses.
+                        </p>
+                        <div class="skill_tags">
+                            <span class="skill_tag">Agentic AI</span>
+                            <span class="skill_tag">MCP</span>
+                            <span class="skill_tag">Electron</span>
+                            <span class="skill_tag">Python</span>
+                            <span class="skill_tag">FastAPI</span>
+                            <span class="skill_tag">SQLite</span>
+                            <span class="skill_tag">Pandas</span>
+                            <span class="skill_tag">NumPy</span>
+                            <span class="skill_tag">Chart.js</span>
+                            <span class="skill_tag">PyInstaller</span>
                         </div>
                     </div>
-                    <div class="col-lg-5 offset-lg-1" style="display: flex; align-items: center;">
-                        <div class="skill_tag_grid" style="width: 100%;">
-                            <div class="skill_tag_block">
-                                <h3>Features</h3>
-                                <div class="skill_tags">
-                                    <span class="skill_tag">Portfolio Tracking</span>
-                                    <span class="skill_tag">CSV Import</span>
-                                    <span class="skill_tag">Interactive Charts</span>
-                                    <span class="skill_tag">Dividend History</span>
-                                    <span class="skill_tag">International Markets</span>
-                                </div>
-                            </div>
-                            <div class="skill_tag_block">
-                                <h3>Tech Stack</h3>
-                                <div class="skill_tags">
-                                    <span class="skill_tag">Python</span>
-                                    <span class="skill_tag">Flask</span>
-                                    <span class="skill_tag">SQLite</span>
-                                    <span class="skill_tag">Pandas</span>
-                                    <span class="skill_tag">NumPy</span>
-                                    <span class="skill_tag">HTML / CSS / JS</span>
-                                </div>
-                            </div>
-                            <div class="skill_tag_block">
-                                <h3>Platform</h3>
-                                <div class="skill_tags">
-                                    <span class="skill_tag">macOS Desktop App</span>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="col-lg-5 offset-lg-1">
+                        <figure class="sf_chat">
+                            <p class="sf_msg sf_user">I bought 25 more BHP at $46.20 today.</p>
+                            <p class="sf_msg">What brokerage fee did you pay? You can also add a note if you like.</p>
+                            <p class="sf_msg sf_user">$9.50, no note.</p>
+                            <p class="sf_tool"><span class="fa fa-cog" aria-hidden="true"></span> Sharefolio MCP: <code>add_trade</code></p>
+                            <p class="sf_msg">Done. I recorded a purchase of 25 BHP shares on the ASX at $46.20, with a $9.50 fee.</p>
+                            <figcaption>An illustrative chat with Claude</figcaption>
+                        </figure>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Gallery -->
-        <section class="sf_gallery_area">
+        <!-- Under the hood -->
+        <section class="sf_section sf_grey">
             <div class="container">
-                <div class="main_title" style="margin-bottom: 40px;">
-                    <h2>Project Showcase</h2>
+                <div class="main_title">
+                    <h2>Under the Hood</h2>
+                    <p>Letting an agent edit financial records takes more than a chat box.</p>
                 </div>
-                <div class="gallery_f_inner row imageGallery1 justify-content-center">
-                    <div class="col-lg-4 col-md-4 col-sm-6">
-                        <div class="h_gallery_item">
-                            <div class="g_img_item">
-                                <img src="img/sharefolio-1.png" alt="Sharefolio dashboard">
-                                <a class="light" href="img/sharefolio-1.png"></a>
-                            </div>
-                        </div>
+                <div class="sf_cards">
+                    <div class="sf_card">
+                        <h3>One database, two ways in</h3>
+                        <p>The Electron app talks to a local FastAPI backend. Claude Desktop starts the same backend as an MCP server over stdio. Both share one SQLite database, so the agent works even when the app is closed.</p>
                     </div>
-                    <div class="col-lg-4 col-md-4 col-sm-6">
-                        <div class="h_gallery_item">
-                            <div class="g_img_item">
-                                <img src="img/Coding 2023 Fest -9164.jpeg" alt="Coding Fest 2023">
-                                <a class="light" href="img/Coding 2023 Fest -9164.jpeg"></a>
-                            </div>
-                        </div>
+                    <div class="sf_card">
+                        <h3>Guardrails for the agent</h3>
+                        <p>Claude is instructed to ask instead of guessing, and to confirm before deleting. The server validates every entry, flags duplicates and oversold positions, and saves a batch in full or not at all.</p>
                     </div>
-                    <div class="col-lg-4 col-md-4 col-sm-6">
-                        <div class="h_gallery_item">
-                            <div class="g_img_item">
-                                <img src="img/Coding Fest 2023 Poster.png" alt="Coding Fest 2023 Poster">
-                                <a class="light" href="img/Coding Fest 2023 Poster.png"></a>
-                            </div>
-                        </div>
+                    <div class="sf_card">
+                        <h3>Local first</h3>
+                        <p>Your portfolio is stored on your own computer, and the AI is optional. If you do use Claude, the data it reads to answer you is sent to Anthropic as part of the chat.</p>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Screenshots -->
+        <section class="sf_section">
+            <div class="container">
+                <div class="main_title">
+                    <h2>A Fresh Look</h2>
+                    <p>A redesigned interface with light and dark themes, and Claude one click away on every page.</p>
+                </div>
+                <div class="sf_shots imageGallery1">
+                    <a class="light sf_shot" href="img/sharefolio-v2-portfolio.webp"><img loading="lazy" width="1100" height="730" src="img/sharefolio-v2-portfolio-thumb.webp" alt="Sharefolio 2.1 portfolio overview in the light theme, with return and portfolio weight charts"></a>
+                    <a class="light sf_shot" href="img/sharefolio-v2-dark.webp"><img loading="lazy" width="1100" height="730" src="img/sharefolio-v2-dark-thumb.webp" alt="The same portfolio overview in the dark theme"></a>
+                    <a class="light sf_shot sf_shot_wide" href="img/sharefolio-v2-holdings.webp"><img loading="lazy" width="1600" height="1062" src="img/sharefolio-v2-holdings-thumb.webp" alt="Holdings page listing Australian, US, Canadian and Taiwanese shares in Australian dollars"></a>
+                </div>
+                <p class="sf_caption">Screenshots show a fictional portfolio.</p>
+            </div>
+        </section>
+
+        <!-- History -->
+        <section class="sf_section sf_grey">
+            <div class="container">
+                <div class="main_title">
+                    <h2>How It Got Here</h2>
+                    <p>From a student web app for one exchange to an agent-ready desktop app for four markets.</p>
+                </div>
+                <ol class="sf_timeline">
+                    <li class="sf_step">
+                        <div class="section_label">2022</div>
+                        <h3>It started with the ASX</h3>
+                        <p>Sharefolio began as <strong>Sharefolio Analyser ASX</strong>, a Flask web app for Australian Securities Exchange investors. You uploaded your trade and dividend history as a CSV, or typed it in by hand, and it turned those rows into performance insights and interactive charts.</p>
+                        <div class="skill_tags">
+                            <span class="skill_tag">Python</span>
+                            <span class="skill_tag">Flask</span>
+                            <span class="skill_tag">SQL</span>
+                            <span class="skill_tag">Pandas</span>
+                        </div>
+                    </li>
+                    <li class="sf_step">
+                        <div class="section_label">2023</div>
+                        <h3>An award from Citadel Securities</h3>
+                        <p>At the University of Sydney's Coding Fest 2023, Sharefolio stood out from more than 50 entries and was named <strong>Best Junior Undergraduate Project</strong> by <strong>Citadel Securities</strong>.</p>
+                        <div class="sf_step_photos imageGallery1">
+                            <a class="light sf_shot" href="img/sharefolio-award.webp"><img loading="lazy" width="560" height="840" src="img/sharefolio-award-thumb.webp" alt="Coding Fest 2023"></a>
+                            <a class="light sf_shot" href="img/sharefolio-poster.webp"><img loading="lazy" width="560" height="792" src="img/sharefolio-poster-thumb.webp" alt="Sharefolio Analyser ASX poster for Coding Fest 2023"></a>
+                            <a class="light sf_shot" href="img/sharefolio-original.webp"><img loading="lazy" width="560" height="792" src="img/sharefolio-original-thumb.webp" alt="Screens from the original Sharefolio Analyser ASX"></a>
+                        </div>
+                    </li>
+                    <li class="sf_step">
+                        <div class="section_label">Mid 2026</div>
+                        <h3>Off the server, beyond Australia</h3>
+                        <p>Sharefolio was rebuilt to run locally on a Mac, which keeps it free to use with no hosting costs. It also outgrew the ASX, adding US, Canadian and Taiwanese markets with multi-currency reporting. An interface in Traditional Chinese followed.</p>
+                        <div class="skill_tags">
+                            <span class="skill_tag">Local macOS App</span>
+                            <span class="skill_tag">Multi-currency</span>
+                            <span class="skill_tag">FIFO Cost Basis</span>
+                            <span class="skill_tag">Bilingual</span>
+                        </div>
+                    </li>
+                    <li class="sf_step">
+                        <div class="section_label">December 2026 &middot; v2.0</div>
+                        <h3>A proper desktop app</h3>
+                        <p>Version 2.0 moved from Flask to FastAPI and into an Electron shell, so Sharefolio finally had a window of its own. A new Tax Tool matches each sale to its purchases and totals capital gains and income for any period.</p>
+                        <div class="skill_tags">
+                            <span class="skill_tag">Electron</span>
+                            <span class="skill_tag">FastAPI</span>
+                            <span class="skill_tag">Tax Tool</span>
+                        </div>
+                    </li>
+                    <li class="sf_step sf_now">
+                        <div class="section_label">January 2027 &middot; v2.1</div>
+                        <h3>The agent arrives</h3>
+                        <p>The first Sharefolio waited for you to fill in a form. This one can hold a conversation. With MCP support, Claude can record trades, import files, explain performance and prepare a capital gains summary, all from plain language.</p>
+                        <div class="skill_tags">
+                            <span class="skill_tag">MCP Server</span>
+                            <span class="skill_tag">Claude Integration</span>
+                            <span class="skill_tag">Light and Dark Themes</span>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Then and now -->
+        <section class="sf_section">
+            <div class="container">
+                <div class="main_title">
+                    <h2>Then and Now</h2>
+                </div>
+                <table class="sf_compare">
+                    <thead>
+                        <tr><th scope="col">&nbsp;</th><th scope="col">2022</th><th scope="col">Today</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Add a trade</th><td>Fill in a form</td><td>Fill in a form, or just tell Claude</td></tr>
+                        <tr><th scope="row">Import a CSV</th><td>Match the expected format</td><td>Drop in any layout and the agent maps the columns</td></tr>
+                        <tr><th scope="row">Understand results</th><td>Read the charts</td><td>Read the charts, or ask what drove them</td></tr>
+                        <tr><th scope="row">Markets</th><td>Australia</td><td>Australia, US, Canada and Taiwan</td></tr>
+                        <tr><th scope="row">Runs on</th><td>A web server</td><td>Your own Mac</td></tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
         <!-- Download -->
-        <section class="sf_download_area">
+        <section class="sf_section sf_grey">
             <div class="container">
-                <div class="main_title" style="margin-bottom: 36px;">
-                    <h2>Download</h2>
+                <div class="main_title">
+                    <h2>Try It Yourself</h2>
                 </div>
-                <div class="download_card">
+                <div class="download_card" style="background: #fff;">
                     <div class="download_card_info">
-                        <h4><i class="fa fa-apple" style="margin-right: 8px;"></i>Sharefolio for macOS</h4>
-                        <p>
-                            Download the <code>.dmg</code> file from the GitHub release page, open it, and drag Sharefolio into your Applications folder. Requires a Mac with Apple silicon.
-                        </p>
+                        <h3><i class="fa fa-apple" style="margin-right: 8px;"></i>Sharefolio for macOS</h3>
+                        <p>Download the <code>.dmg</code> file from the GitHub release page, open it, and drag Sharefolio into your Applications folder. Requires a Mac with Apple silicon and macOS 13 or later.</p>
+                        <p>macOS blocks the app the first time because it is not registered with Apple. The release page explains how to allow it. To use the AI features, you also need Claude Desktop.</p>
+                        <p>Sharefolio is a personal project, is not affiliated with Anthropic, and does not give financial or tax advice.</p>
                     </div>
-                    <a href="https://github.com/Ivan-Yeh/sharefolio-local-app/releases/tag/Sharefolio" target="_blank" rel="noopener" class="genric-btn info circle arrow" style="white-space: nowrap;">
+                    <a href="https://github.com/Ivan-Yeh/sharefolio-local-app/releases/latest" target="_blank" rel="noopener" class="genric-btn info circle arrow">
                         Download for macOS<span class="fa fa-download" style="margin-left: 6px;"></span>
                     </a>
                 </div>
@@ -294,7 +336,7 @@
         </section>
 
         <!-- Coding Fest Video -->
-        <section class="sf_video_area" style="background: #f9f9f9;">
+        <section class="sf_section">
             <div class="container">
                 <div class="main_title" style="margin-bottom: 36px;">
                     <h2>About Coding Fest</h2>
